@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Parking Master Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div id="hud-top">
+            <div class="hud-item">
+                <span class="hud-icon">💰</span>
+                <span class="hud-value" id="money-value">$1000</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-icon">⭐</span>
+                <span class="hud-value" id="level-value">المستوى 1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-icon">⏱️</span>
+                <span class="hud-value" id="timer-value">00:00</span>
+            </div>
+        </div>
+
+        <div id="speed-display">
+            <div id="speedometer">
+                <span id="speed-number">0</span>
+                <small>km/h</small>
+            </div>
+        </div>
+
+        <div id="gear-display">
+            <span id="gear-indicator">N</span>
+        </div>
+
+        <div id="damage-bar-container">
+            <div class="damage-label">حالة السيارة</div>
+            <div id="damage-bar-bg">
+                <div id="damage-bar"></div>
+            </div>
+        </div>
+
+        <div id="mission-hint" class="hidden">
+            <span id="mission-text">اركن السيارة في المكان المحدد</span>
+        </div>
+
+        <div id="distance-indicator" class="hidden">
+            <span id="distance-arrow">⬆️</span>
+            <span id="distance-value">50m</span>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+        <div id="steering-area">
+            <button id="steer-left" class="steer-btn">◀</button>
+            <button id="steer-right" class="steer-btn">▶</button>
+        </div>
+
+        <div id="pedals">
+            <button id="gas-btn" class="pedal-btn gas">
+                <span>▲</span>
+                <small>غاز</small>
+            </button>
+            <button id="brake-btn" class="pedal-btn brake">
+                <span>■</span>
+                <small>فرامل</small>
+            </button>
+            <button id="reverse-btn" class="pedal-btn reverse">
+                <span>▼</span>
+                <small>خلف</small>
+            </button>
+        </div>
+
+        <div id="extra-controls">
+            <button id="horn-btn" class="extra-btn">H</button>
+            <button id="camera-btn" class="extra-btn">C</button>
+            <button id="handbrake-btn" class="extra-btn">P</button>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen">
+        <div class="screen-overlay start-bg"></div>
+        <div class="screen-content">
+            <div class="game-logo">P</div>
+            <h1>Parking Master</h1>
+            <h2>ماستر الركن</h2>
+            <p>اركن سيارتك بدقة واربح المال</p>
+            <button id="play-btn" class="main-btn">ابدأ اللعب</button>
+            <button id="garage-btn" class="main-btn secondary">المعرض</button>
+        </div>
+    </div>
+
+    <!-- Garage -->
+    <div id="garage-screen" class="hidden">
+        <div class="screen-overlay garage-bg"></div>
+        <div class="screen-content">
+            <div class="garage-header">
+                <button id="garage-back" class="back-btn">رجوع</button>
+                <h2>معرض السيارات</h2>
+                <div class="garage-money">💰 <span id="garage-money">$1000</span></div>
+            </div>
+            <div id="cars-grid"></div>
+        </div>
+    </div>
+
+    <!-- Missions -->
+    <div id="mission-screen" class="hidden">
+        <div class="screen-overlay"></div>
+        <div class="screen-content">
+            <h2>اختر المهمة</h2>
+            <div id="missions-list"></div>
+            <button id="mission-back" class="back-btn">رجوع</button>
+        </div>
+    </div>
+
+    <!-- Result -->
+    <div id="result-screen" class="hidden">
+        <div class="screen-overlay result-bg"></div>
+        <div class="screen-content">
+            <div id="result-stars"></div>
+            <h2 id="result-title">احسنت</h2>
+            <div id="result-details"></div>
+            <div id="result-reward"></div>
+            <button id="result-next" class="main-btn">المهمة التالية</button>
+            <button id="result-menu" class="main-btn secondary">القائمة</button>
+        </div>
+    </div>
+
+    <!-- Fail -->
+    <div id="fail-screen" class="hidden">
+        <div class="screen-overlay fail-bg"></div>
+        <div class="screen-content">
+            <div class="fail-icon">X</div>
+            <h2 id="fail-title">فشلت المهمة</h2>
+            <p id="fail-reason">تم تدمير السيارة</p>
+            <button id="fail-retry" class="main-btn">اعادة المحاولة</button>
+            <button id="fail-menu" class="main-btn secondary">القائمة</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
